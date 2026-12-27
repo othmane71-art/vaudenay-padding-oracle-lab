@@ -22,7 +22,7 @@ vm-BOB : ![[Pasted image 20261225135039.png]]
 
 1. Menu VMware Workstation → **Edit → Virtual Network Editor**.
 2. Clique **Change Settings** (droits admin requis).
-3. Clique **Add Network** → choisis un nom libre, ex. `VMnet2`.
+3. Clique **Add Network** → choisis un nom libre, ex. `VMnet14`.
 4. Coche **Host-only** (PAS de connexion au réseau physique, PAS de NAT).
 5. **Décoche** "Use local DHCP service to distribute IP addresses to VMs" (on met des IP statiques nous-mêmes).
 6. Renseigne le sous-réseau : `Subnet IP: 192.168.50.0`, `Subnet mask: 255.255.255.0`.
@@ -68,13 +68,6 @@ New-NetIPAddress -InterfaceAlias "Ethernet0" -IPAddress 192.168.50.10 -PrefixLen
 Get-NetIPAddress -InterfaceAlias "Ethernet0" -AddressFamily IPv4
 ```
 
-Tu dois voir `192.168.50.10`.
-
-> Si la commande `New-NetIPAddress` refuse car une IP DHCP existe déjà, fais d'abord :
-> 
-> Set-NetIPInterface -InterfaceAlias "Ethernet0" -Dhcp Disabled
-> 
-> puis relance l'étape b.
 
 ![[Pasted image 20261225145905.png]]
 
@@ -111,13 +104,6 @@ ip addr show eth0
 
 Tu dois voir `192.168.50.12/24`.
 
-> **Si tu veux que ça survive à un redémarrage** (optionnel), utilise plutôt NetworkManager :
-> 
-> sudo nmcli con mod "Wired connection 1" ipv4.addresses 192.168.50.12/24
-> sudo nmcli con mod "Wired connection 1" ipv4.method manual
-> sudo nmcli con up "Wired connection 1"
-> 
-> (adapte le nom de connexion donné par `nmcli con show`.)
 
 ![[Pasted image 20261225141813.png]]
 
