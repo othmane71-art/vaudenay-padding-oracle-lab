@@ -1,9 +1,9 @@
 
 ## Étape 2 — Installer les dépendances sans accès Internet sur Alice/Bob
 
-### 2.0 Le problème et la solution (logique métier)
+### 2.0 Le problème et la solution
 
-Tu as deux besoins différents, qui n’ont pas la même solution :
+
 
 |Besoin|Problème|Solution|
 |---|---|---|
@@ -19,11 +19,11 @@ C’est exactement ce que fait un vrai pentester/admin sur un réseau segmenté 
 #### Sur ton PC hôte (PowerShell)
 
 ```
-New-Item -ItemType Directory -Force -Path "E:\5ccir\protocol-sec-cryptanalyse\projet\lab-share"Copy-Item "E:\5ccir\protocol-sec-cryptanalyse\projet\padding_oracle_cbc.zip" "E:\5ccir\protocol-sec-cryptanalyse\projet\lab-share\"
+New-Item -ItemType Directory -Force -Path "protocol-sec-cryptanalyse\projet\lab-share"Copy-Item "\protocol-sec-cryptanalyse\projet\padding_oracle_cbc.zip" "protocol-sec-cryptanalyse\projet\lab-share\"
 ```
 ![[Pasted image 20261227163754.png]]
 
-Copie aussi manuellement dans ce dossier `lab-share` les 3 fichiers que je t’ai envoyés : `alice_server.py`, `bob_fetch.py`, `attacker_attack.py`.
+ `alice_server.py`, `bob_fetch.py`, `attacker_attack.py`.
 ![[Pasted image 20261227163817.png]]
 
 #### Activer le partage pour chaque VM (Alice, Bob, Kali) — VM éteinte ou allumée
@@ -32,7 +32,7 @@ Dans VMware Workstation :
 
 1. Sélectionne la VM → **VM → Settings → Options → Shared Folders**
 2. Coche **Always enabled**
-3. **Add** → Host path = `E:\5ccir\protocol-sec-cryptanalyse\projet\lab-share` → Name = `labshare` → coche **Enable this share** → OK
+3. **Add** → Host path = `protocol-sec-cryptanalyse\projet\lab-share` → Name = `labshare` → coche **Enable this share** → OK
 vm-ALICE :
 ![[Pasted image 20261227164342.png]]
 
@@ -66,12 +66,12 @@ New-Item -ItemType Directory -Force -Path "C:\lab"Copy-Item -Recurse "\\vmware-h
 Résultat attendu : `C:\lab\padding_oracle_cbc\padding_oracle_cbc\` avec `server\`, `client\`, `common\`, et tes scripts copiés dans `C:\lab\`. Déplace ensuite chaque script au bon endroit :
 
 ```
-Move-Item "C:\lab\alice_server.py" "C:\lab\padding_oracle_cbc\padding_oracle_cbc\"   # sur Alice
+Move-Item "C:\lab\alice_server.py" "C:\lab\padding_oracle_cbc\padding_oracle_cbc\"
 ```
 ![[Pasted image 20261227171210.png]]
 
 ```
-Move-Item "C:\lab\bob_fetch.py" "C:\lab\padding_oracle_cbc\padding_oracle_cbc\"      # sur Bob
+Move-Item "C:\lab\bob_fetch.py" "C:\lab\padding_oracle_cbc\padding_oracle_cbc\"
 ```
 ![[Pasted image 20261227175453.png]]
 #### Sur VM-Kali — accéder au partage
@@ -79,14 +79,6 @@ Move-Item "C:\lab\bob_fetch.py" "C:\lab\padding_oracle_cbc\padding_oracle_cbc\" 
 ```
 sudo mkdir -p /mnt/hgfssudo vmhgfs-fuse .host:/ /mnt/hgfs -o subtype=vmhgfs-fuse,allow_otherls /mnt/hgfs/labshare
 ```
-
-Si la commande échoue avec “command not found” :
-
-```
-sudo apt install -y open-vm-tools-desktop
-```
-
-_(Kali a normalement Internet indépendamment d’Alice/Bob si sa carte réseau n’est pas limitée à VMnet14 — si lui aussi est isolé, dis-le-moi, on fera pareil avec un NAT temporaire pour cette seule commande.)_
 
 ```
 mkdir -p ~/labcp -r /mnt/hgfs/labshare/* ~/lab/cd ~/labunzip padding_oracle_cbc.zipcp attacker_attack.py padding_oracle_cbc/padding_oracle_cbc/
@@ -162,7 +154,7 @@ Vérification (PowerShell dans le guest) :
 Get-NetAdapter
 ```
 
-→ une seule carte doit rester (`VMnet2`).
+→ une seule carte doit rester (`VMnet14`).
 
 ```
 Test-NetConnection 8.8.8.8 -Port 443 -WarningAction SilentlyContinue
@@ -188,6 +180,5 @@ Confirme que le script est au bon endroit :
 Test-Path "C:\lab\padding_oracle_cbc\padding_oracle_cbc\bob_fetch.py"
 ```
 
-→ doit répondre `True`.
 ![[Pasted image 20261227190356.png]]
 
