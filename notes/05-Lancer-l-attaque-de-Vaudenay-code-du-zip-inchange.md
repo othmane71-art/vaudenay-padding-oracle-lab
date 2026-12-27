@@ -1,5 +1,5 @@
 
-## Étape 5 — Lancer l'attaque de Vaudenay (code du zip, inchangé)
+## Étape 5 — Lancer l'attaque de Vaudenay 
 
 ### 5.1 Renseigner les valeurs interceptées dans le script
 
@@ -31,7 +31,7 @@ python3 attacker_attack.py
 ![[Pasted image 20261227210826.png]]
 **Logique métier** : le script va se connecter directement au port 47521 d'Alice et tester jusqu'à 256 valeurs par octet (requêtes `iv falsifié : ciphertext` → réponse "padding valide / invalide"), en reconstruisant le bloc intermédiaire `D_K(C_i)` puis le texte clair, **sans jamais connaître la clé AES**. Le message fait ~60 octets (4 blocs) → attends-toi à environ 4×16×256 ≈ 16 000 requêtes, donc quelques dizaines de secondes.
 
-Pendant ce temps, si tu veux, regarde la console d'Alice : tu verras une rafale de connexions TCP rapprochées — **ça, contrairement à l'étape 4, c'est détectable** (différence clé entre interception passive et exploitation active, bon point pour ta soutenance).
+Pendant ce temps, si tu veux, regarde la console d'Alice : tu verras une rafale de connexions TCP rapprochées — **ça, contrairement à l'étape 4, c'est détectable** (différence clé entre interception passive et exploitation active).
 
 ---
 
