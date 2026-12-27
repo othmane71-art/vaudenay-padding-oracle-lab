@@ -9,7 +9,7 @@ sudo wireshark &
 
 Dans la fenêtre Wireshark :
 
-- Filtre de capture : interface associée à `192.168.50.12` (celle sur `VMnet2`).
+- Filtre de capture : interface associée à `192.168.50.12` (celle sur `VMnet14`).
 - Filtre d'affichage une fois la capture lancée : `tcp.port == 47521`
 - Clique **Start** (icône requin bleu).
 
