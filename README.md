@@ -148,7 +148,7 @@ observant 16 384 réponses booléennes (256 requêtes × 64 octets).
 ## 5. Reproduire la simulation
 
 1. 3 VM VMware Workstation : Alice (Win10), Bob (Win10), Kali.
-2. Réseau Host-only isolé `VMnet2` (`192.168.50.0/24`), IP statiques `.10`/`.11`/`.12`.
+2. Réseau Host-only isolé `VMnet14` (`192.168.50.0/24`), IP statiques `.10`/`.11`/`.12`.
 3. Copier `padding_oracle_cbc/` (inchangé) + le script correspondant de
    `lab/` sur chaque VM concernée (Alice, Bob, Kali).
 4. Démarrer `alice_server.py` sur Alice.
@@ -157,7 +157,7 @@ observant 16 384 réponses booléennes (256 requêtes × 64 octets).
    dans `attacker_attack.py` → lancer l'attaque.
 
 Détail complet, commandes et explication pédagogique de chaque étape :
-voir `notes/` (à compléter avec les prises de notes de la session).
+voir `notes/`.
 
 ---
 
@@ -175,5 +175,4 @@ voir `notes/` (à compléter avec les prises de notes de la session).
 
 - S. Vaudenay, *"Security Flaws Induced by CBC Padding — Applications to
   SSL, IPSEC, WTLS..."*, EUROCRYPT 2002.
-- Notes manuscrites de la session : `notes/*.md` (à ajouter)
-- Captures d'écran des 3 VM : `screenshots/*.png` (à ajouter)
+
