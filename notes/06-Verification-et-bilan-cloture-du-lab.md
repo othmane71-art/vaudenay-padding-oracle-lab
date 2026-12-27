@@ -14,7 +14,7 @@ Compare toi-même la ligne `SECRET_MESSAGE` dans `alice_server.py` (sur Alice) a
 |Interception|Wireshark|IV + ciphertext réel échangé Alice→Bob|
 |Exploitation|`attacker_attack.py` (= client/attack.py du zip)|Le message clair, sans la clé|
 
-#### 6.3 Points à retenir pour ta soutenance (cas réel)
+#### 6.3 Points à retenir 
 
 - **16 384 requêtes en quelques secondes vers le même port** = signature très reconnaissable pour un IDS/EDR ou un simple rate-limiting — contrairement aux 2 phases précédentes (recon, interception), qui sont plus discrètes.
 - Le protocole est en clair sur le fil : un vrai TLS aurait bloqué l'étape Wireshark (tu n'aurais vu que du binaire chiffré illisible dans le "Follow TCP Stream").
