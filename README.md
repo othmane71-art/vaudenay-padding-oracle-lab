@@ -1,4 +1,4 @@
-# Sujet 15 — Attaque de Vaudenay : simulation réseau sur 3 machines virtuelles
+# Attaque de Vaudenay : simulation réseau sur 3 machines virtuelles
 
 > Projet de cryptanalyse (protocoles de sécurité) : déchiffrement d'un message
 > chiffré en **AES-CBC/PKCS#7, sans connaître la clé**, en exploitant un
@@ -21,7 +21,7 @@
 | **VM-Bob** | Windows 10 (`192.168.50.11`) | Destinataire légitime : récupère le message chiffré auprès d'Alice |
 | **VM-Kali** | Kali Linux (`192.168.50.12`) | Attaquant : ne connaît **ni la clé, ni le port** d'Alice au départ |
 
-Les 3 machines sont sur un réseau **VMware Host-only isolé** (`VMnet2`,
+Les 3 machines sont sur un réseau **VMware Host-only isolé** (`VMnet14`,
 `192.168.50.0/24`, sans accès Internet ni passerelle vers l'hôte), pour
 reproduire un segment réseau réaliste et cloisonné.
 
