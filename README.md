@@ -119,6 +119,8 @@ Ciphertext = 3e55d4ca548d16ce186035011da2c080179dc219e77bdf1c651f3b9b197dc2
              fee3132f539a8024bedaa92270768b0a19092a07a42f9fec4ae291e2a29bb49b3b
 ```
 
+![Interception Wireshark depuis Kali — Follow TCP Stream (IV et ciphertext)](screenshots/Pasted%20image%2020261227210135.png)
+
 ### Phase 3 — Exploitation (active, très détectable)
 
 Exécution de l'attaque de Vaudenay depuis Kali avec les valeurs
@@ -134,6 +136,8 @@ python3 attacker_attack.py
 Message recupere SANS la cle : b'Alice a Bob : RDV demain 15h au point convenu, code 7342.'
 Requetes envoyees a l'oracle   : 16384
 ```
+
+![Déchiffrement du message sans la clé depuis Kali (16 384 requêtes)](screenshots/Pasted%20image%2020261227210826.png)
 
 Le message secret d'Alice a été reconstruit **intégralement et
 correctement**, sans jamais avoir eu accès à la clé AES — uniquement en
