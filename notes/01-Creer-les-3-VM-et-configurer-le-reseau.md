@@ -1,4 +1,4 @@
-
+﻿
 ### 1.1 Caractéristiques des VM à créer
 
 |VM|OS|RAM|Disque|vCPU|
@@ -9,9 +9,9 @@
 
 Crée-les normalement dans VMware Workstation (`File → New Virtual Machine`) avec tes ISO. **Ne lance pas encore l'installation du réseau** — on fait d'abord le commutateur virtuel.
 
-vm-ALICE : ![[Pasted image 20261225134958.png]]
+vm-ALICE : ![Pasted image 20261225134958.png](../screenshots/Pasted%20image%2020261225134958.png)
 
-vm-BOB : ![[Pasted image 20261225135039.png]]
+vm-BOB : ![Pasted image 20261225135039.png](../screenshots/Pasted%20image%2020261225135039.png)
 
 
 ---
@@ -28,9 +28,9 @@ vm-BOB : ![[Pasted image 20261225135039.png]]
 6. Renseigne le sous-réseau : `Subnet IP: 192.168.50.0`, `Subnet mask: 255.255.255.0`.
 7. **Apply → OK**.
 
-![[Pasted image 20261225134201.png]]
+![Pasted image 20261225134201.png](../screenshots/Pasted%20image%2020261225134201.png)
 
-vm-attaquant : ![[Pasted image 20261225135339.png]]
+vm-attaquant : ![Pasted image 20261225135339.png](../screenshots/Pasted%20image%2020261225135339.png)
 
 ---
 
@@ -69,7 +69,7 @@ Get-NetIPAddress -InterfaceAlias "Ethernet0" -AddressFamily IPv4
 ```
 
 
-![[Pasted image 20261225145905.png]]
+![Pasted image 20261225145905.png](../screenshots/Pasted%20image%2020261225145905.png)
 
 ---
 
@@ -77,7 +77,7 @@ Get-NetIPAddress -InterfaceAlias "Ethernet0" -AddressFamily IPv4
 
 Même procédure, IP différente. : 192.168.50.11/24
 
-![[Pasted image 20261225150204.png]]
+![Pasted image 20261225150204.png](../screenshots/Pasted%20image%2020261225150204.png)
 
 ---
 
@@ -105,7 +105,7 @@ ip addr show eth0
 Tu dois voir `192.168.50.12/24`.
 
 
-![[Pasted image 20261225141813.png]]
+![Pasted image 20261225141813.png](../screenshots/Pasted%20image%2020261225141813.png)
 
 ---
 
@@ -115,19 +115,19 @@ Depuis **Kali** :
 
 ping -c 3 192.168.50.10
 ping -c 3 192.168.50.11
-![[Pasted image 20261225154601.png]]
+![Pasted image 20261225154601.png](../screenshots/Pasted%20image%2020261225154601.png)
 
 Depuis **Alice (PowerShell)** :
 
 ping 192.168.50.11
 ping 192.168.50.12
-![[Pasted image 20261225155024.png]]
+![Pasted image 20261225155024.png](../screenshots/Pasted%20image%2020261225155024.png)
 
 Depuis **Bob (PowerShell)** :
 
 ping 192.168.50.10
 ping 192.168.50.12
-![[Pasted image 20261225155104.png]]
+![Pasted image 20261225155104.png](../screenshots/Pasted%20image%2020261225155104.png)
 
 
 ---

@@ -1,10 +1,10 @@
-
+﻿
 ### Étape 6 — Vérification et bilan (clôture du lab)
 
 #### 6.1 Vérification croisée
 
 Compare toi-même la ligne `SECRET_MESSAGE` dans `alice_server.py` (sur Alice) avec le résultat affiché par Kali — identiques caractère pour caractère, y compris la ponctuation et les chiffres.
-![[Pasted image 20261227211527.png]]
+![Pasted image 20261227211527.png](../screenshots/Pasted%20image%2020261227211527.png)
 #### 6.2 Récapitulatif de la chaîne d'attaque réalisée
 
 |Phase|Outil|Ce qui a été appris/obtenu|
